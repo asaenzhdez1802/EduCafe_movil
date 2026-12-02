@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF8F1"
+    android:fitsSystemWindows="true"
     android:fillViewport="true">
 
     <LinearLayout
@@ -75,6 +76,7 @@
                 android:hint="juan.perez"
                 android:inputType="text"
                 android:singleLine="true"
+                android:gravity="center_vertical"
                 android:textSize="16sp"
                 android:textColor="#433126"
                 android:textColorHint="#97877B"
@@ -119,6 +121,7 @@
                 android:hint="Contraseña"
                 android:inputType="textPassword"
                 android:singleLine="true"
+                android:gravity="center_vertical"
                 android:textSize="16sp"
                 android:textColor="#433126"
                 android:textColorHint="#97877B"
@@ -149,21 +152,31 @@
             android:textSize="16sp"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
+            android:gravity="center"
+            android:textAlignment="center"
             android:backgroundTint="#E65A00" />
 
         <!-- Botón registrarse -->
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnRegistrarse"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="10dp"
             android:text="Registrarse"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#633C2D"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:padding="0dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
             android:background="@drawable/fondo_boton_registro"
-            android:backgroundTint="@null" />
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:elevation="0dp"
+            android:stateListAnimator="@null" />
 
     </LinearLayout>
 

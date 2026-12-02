@@ -17,20 +17,27 @@ import com.example.educafe.Presentador.clsRegistroPresentador
 class clsRegistroVista : AppCompatActivity(),
     clsRegistroPresentador.VistaRegistro {
 
-    // 1. Campos del formulario.
     private lateinit var txtNombreRegistro: EditText
+    private lateinit var txtApellidoPaterno: EditText
+    private lateinit var txtApellidoMaterno: EditText
+
+    private lateinit var txtCalle: EditText
+    private lateinit var txtNumeroCasa: EditText
+    private lateinit var txtColonia: EditText
+    private lateinit var txtCiudad: EditText
+    private lateinit var txtEstado: EditText
+
     private lateinit var txtUsuarioRegistro: EditText
     private lateinit var txtCelularRegistro: EditText
     private lateinit var txtPasswordRegistro: EditText
     private lateinit var txtConfirmarPassword: EditText
 
-    // 2. Botones.
     private lateinit var btnCrearCuenta: Button
     private lateinit var btnRegresarRegistro: TextView
     private lateinit var btnVerPasswordRegistro: ImageView
     private lateinit var btnVerConfirmarPassword: ImageView
 
-    // 3. Presentador.
+
     private lateinit var presentador: clsRegistroPresentador
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,12 +45,26 @@ class clsRegistroVista : AppCompatActivity(),
 
         setContentView(R.layout.activity_registro)
 
-        // 4. Conectar controles XML.
+
         txtNombreRegistro = findViewById(R.id.txtNombreRegistro)
+        txtApellidoPaterno = findViewById(R.id.txtApellidoPaterno)
+        txtApellidoMaterno = findViewById(R.id.txtApellidoMaterno)
+
+        txtCalle = findViewById(R.id.txtCalle)
+        txtNumeroCasa = findViewById(R.id.txtNumeroCasa)
+        txtColonia = findViewById(R.id.txtColonia)
+        txtCiudad = findViewById(R.id.txtCiudad)
+        txtEstado = findViewById(R.id.txtEstado)
+
+
+        habilitarCamposDireccion()
+
+
         txtUsuarioRegistro = findViewById(R.id.txtUsuarioRegistro)
         txtCelularRegistro = findViewById(R.id.txtCelularRegistro)
         txtPasswordRegistro = findViewById(R.id.txtPasswordRegistro)
         txtConfirmarPassword = findViewById(R.id.txtConfirmarPassword)
+
 
         btnCrearCuenta = findViewById(R.id.btnCrearCuenta)
         btnRegresarRegistro = findViewById(R.id.btnRegresarRegistro)
@@ -54,38 +75,23 @@ class clsRegistroVista : AppCompatActivity(),
         btnVerConfirmarPassword =
             findViewById(R.id.btnVerConfirmarPassword)
 
-        // 5. Inicializar Presentador.
+
         presentador = clsRegistroPresentador(
             this,
             lifecycleScope
         )
 
-        // 6. Regresar al Login.
+
         btnRegresarRegistro.setOnClickListener {
             finish()
         }
 
-        // 7. Registrar cliente.
+
         btnCrearCuenta.setOnClickListener {
-
-            val nombre = txtNombreRegistro.text.toString()
-            val usuario = txtUsuarioRegistro.text.toString()
-            val celular = txtCelularRegistro.text.toString()
-            val password = txtPasswordRegistro.text.toString()
-
-            val confirmarPassword =
-                txtConfirmarPassword.text.toString()
-
-            presentador.registrarCliente(
-                nombre,
-                usuario,
-                celular,
-                password,
-                confirmarPassword
-            )
+            registrarCliente()
         }
 
-        // 8. Mostrar u ocultar contraseña.
+
         btnVerPasswordRegistro.setOnClickListener {
 
             cambiarVisibilidadPassword(
@@ -94,7 +100,6 @@ class clsRegistroVista : AppCompatActivity(),
             )
         }
 
-        // 9. Mostrar u ocultar confirmación.
         btnVerConfirmarPassword.setOnClickListener {
 
             cambiarVisibilidadPassword(
@@ -104,7 +109,142 @@ class clsRegistroVista : AppCompatActivity(),
         }
     }
 
-    // 10. Función reutilizable para ambos campos.
+    private fun habilitarCamposDireccion() {
+
+        val camposDireccion = listOf(
+            txtCalle,
+            txtNumeroCasa,
+            txtColonia,
+            txtCiudad,
+            txtEstado
+        )
+
+        camposDireccion.forEach { campo ->
+
+            campo.isEnabled = true
+            campo.isFocusable = true
+            campo.isFocusableInTouchMode = true
+            campo.isClickable = true
+            campo.isCursorVisible = true
+            campo.alpha = 1f
+        }
+
+
+        txtCalle.hint = "Ej. Av. Universidad"
+        txtNumeroCasa.hint = "123"
+        txtColonia.hint = "Ej. Centro"
+        txtCiudad.hint = "Ej. Huejutla"
+        txtEstado.hint = "Ej. Hidalgo"
+    }
+
+
+    private fun registrarCliente() {
+
+        val nombres =
+            txtNombreRegistro.text.toString().trim()
+
+        val apellidoPaterno =
+            txtApellidoPaterno.text.toString().trim()
+
+        val apellidoMaterno =
+            txtApellidoMaterno.text.toString().trim()
+
+        val calle =
+            txtCalle.text.toString().trim()
+
+        val numeroCasa =
+            txtNumeroCasa.text.toString().trim()
+
+        val colonia =
+            txtColonia.text.toString().trim()
+
+        val ciudad =
+            txtCiudad.text.toString().trim()
+
+        val estado =
+            txtEstado.text.toString().trim()
+
+        val usuario =
+            txtUsuarioRegistro.text.toString().trim()
+
+        val celular =
+            txtCelularRegistro.text.toString().trim()
+
+        val password =
+            txtPasswordRegistro.text.toString()
+
+        val confirmarPassword =
+            txtConfirmarPassword.text.toString()
+
+        // Validar datos personales.
+        if (nombres.isBlank()) {
+            txtNombreRegistro.error = "Ingresa tu nombre"
+            txtNombreRegistro.requestFocus()
+            return
+        }
+
+        if (apellidoPaterno.isBlank()) {
+            txtApellidoPaterno.error = "Ingresa tu apellido paterno"
+            txtApellidoPaterno.requestFocus()
+            return
+        }
+
+        // Validar dirección.
+        if (calle.isBlank()) {
+            txtCalle.error = "Ingresa tu calle"
+            txtCalle.requestFocus()
+            return
+        }
+
+        if (numeroCasa.isBlank()) {
+            txtNumeroCasa.error = "Ingresa el número de casa o S/N"
+            txtNumeroCasa.requestFocus()
+            return
+        }
+
+        if (colonia.isBlank()) {
+            txtColonia.error = "Ingresa tu colonia"
+            txtColonia.requestFocus()
+            return
+        }
+
+        if (ciudad.isBlank()) {
+            txtCiudad.error = "Ingresa tu ciudad"
+            txtCiudad.requestFocus()
+            return
+        }
+
+        if (estado.isBlank()) {
+            txtEstado.error = "Ingresa tu estado"
+            txtEstado.requestFocus()
+            return
+        }
+
+
+        val nombreCompleto = listOf(
+            nombres,
+            apellidoPaterno,
+            apellidoMaterno
+        ).filter {
+            it.isNotBlank()
+        }.joinToString(" ")
+
+
+        presentador.registrarCliente(
+            nombre = nombreCompleto,
+            usuario = usuario,
+            celular = celular,
+            password = password,
+            confirmarPassword = confirmarPassword,
+            calle = calle,
+            numeroCasa = numeroCasa,
+            colonia = colonia,
+            ciudad = ciudad,
+            estado = estado
+        )
+    }
+
+
     private fun cambiarVisibilidadPassword(
         campo: EditText,
         icono: ImageView
@@ -118,7 +258,6 @@ class clsRegistroVista : AppCompatActivity(),
 
         if (passwordOculta) {
 
-            // Mostrar contraseña.
             campo.transformationMethod = null
 
             icono.setImageResource(
@@ -130,7 +269,6 @@ class clsRegistroVista : AppCompatActivity(),
 
         } else {
 
-            // Ocultar contraseña.
             campo.transformationMethod =
                 PasswordTransformationMethod.getInstance()
 
@@ -142,7 +280,7 @@ class clsRegistroVista : AppCompatActivity(),
                 "Mostrar contraseña"
         }
 
-        // Conservar la posición del cursor.
+
         val longitud = campo.text.length
 
         campo.setSelection(
@@ -151,7 +289,7 @@ class clsRegistroVista : AppCompatActivity(),
         )
     }
 
-    // 11. Controlar el estado de carga.
+
     override fun mostrarCarga(cargando: Boolean) {
 
         btnCrearCuenta.isEnabled = !cargando
@@ -163,7 +301,7 @@ class clsRegistroVista : AppCompatActivity(),
         }
     }
 
-    // 12. Mostrar errores.
+
     override fun mostrarError(mensaje: String) {
 
         Toast.makeText(
@@ -173,10 +311,9 @@ class clsRegistroVista : AppCompatActivity(),
         ).show()
     }
 
-    // 13. Registro confirmado por el servidor.
+
     override fun registroCorrecto(datos: clsRegistroRespuesta) {
 
-        // Abrir P5 con los datos reales.
         val ventana = Intent(
             this,
             clsCuentaCreadaVista::class.java
@@ -188,7 +325,6 @@ class clsRegistroVista : AppCompatActivity(),
 
         startActivity(ventana)
 
-        // Cerrar P4 para evitar repetir el registro.
         finish()
     }
 }

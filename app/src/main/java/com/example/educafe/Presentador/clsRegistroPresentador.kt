@@ -16,34 +16,74 @@ class clsRegistroPresentador(
     private val alcance: CoroutineScope
 ) {
 
-    // 1. Comunicación con la Activity.
+
     interface VistaRegistro {
         fun mostrarCarga(cargando: Boolean)
         fun mostrarError(mensaje: String)
         fun registroCorrecto(datos: clsRegistroRespuesta)
     }
 
-    // 2. Validaciones compartidas.
+
     private val validaciones = clsValidacionesAcceso()
     private var registrando = false
 
-    // 3. Registrar un cliente.
+
     fun registrarCliente(
         nombre: String,
         usuario: String,
         celular: String,
         password: String,
-        confirmarPassword: String
+        confirmarPassword: String,
+        calle: String,
+        numeroCasa: String,
+        colonia: String,
+        ciudad: String,
+        estado: String
     ) {
 
-        // Evitar registros duplicados por varios clics.
+
         if (registrando) return
+
 
         val nombreLimpio = nombre.trim()
         val usuarioLimpio = usuario.trim().lowercase()
         val celularLimpio = celular.trim()
 
-        // 4. Validar los campos.
+        val calleLimpia = calle.trim()
+        val numeroCasaLimpio = numeroCasa.trim()
+        val coloniaLimpia = colonia.trim()
+        val ciudadLimpia = ciudad.trim()
+        val estadoLimpio = estado.trim()
+
+
+        if (calleLimpia.isBlank()) {
+            vista.mostrarError("Ingresa tu calle")
+            return
+        }
+
+        if (numeroCasaLimpio.isBlank()) {
+            vista.mostrarError(
+                "Ingresa el número de casa o S/N"
+            )
+            return
+        }
+
+        if (coloniaLimpia.isBlank()) {
+            vista.mostrarError("Ingresa tu colonia")
+            return
+        }
+
+        if (ciudadLimpia.isBlank()) {
+            vista.mostrarError("Ingresa tu ciudad")
+            return
+        }
+
+        if (estadoLimpio.isBlank()) {
+            vista.mostrarError("Ingresa tu estado")
+            return
+        }
+
+
         val error = validaciones.validarRegistro(
             nombreLimpio,
             usuarioLimpio,
@@ -61,25 +101,32 @@ class clsRegistroPresentador(
         vista.mostrarCarga(true)
 
         alcance.launch {
+
             try {
 
-                // 5. Preparar los datos del cliente.
+
                 val solicitud = clsRegistroSolicitud(
                     nombre = nombreLimpio,
                     usuario = usuarioLimpio,
                     celular = celularLimpio,
                     password = password,
-                    confirmar_password = confirmarPassword
+                    confirmar_password = confirmarPassword,
+                    calle = calleLimpia,
+                    numero_casa = numeroCasaLimpio,
+                    colonia = coloniaLimpia,
+                    ciudad = ciudadLimpia,
+                    estado = estadoLimpio
                 )
 
-                // 6. Enviar datos a la API.
+
                 val respuesta =
                     RetrofitClient.apiService.registrarCliente(
                         solicitud
                     )
 
-                // 7. Comprobar la respuesta.
-                if (respuesta.status == "success" &&
+
+                if (
+                    respuesta.status == "success" &&
                     respuesta.data != null
                 ) {
 
@@ -96,8 +143,9 @@ class clsRegistroPresentador(
 
             } catch (e: HttpException) {
 
-                // 8. Leer errores del servidor.
+
                 val mensajeServidor = try {
+
                     val cuerpo = e.response()
                         ?.errorBody()
                         ?.string()
@@ -126,6 +174,7 @@ class clsRegistroPresentador(
                 )
 
             } catch (e: CancellationException) {
+
                 throw e
 
             } catch (e: Exception) {

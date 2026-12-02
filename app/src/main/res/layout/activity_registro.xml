@@ -5,15 +5,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFF8F1"
+    android:fitsSystemWindows="true"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:padding="18dp"
+        android:focusableInTouchMode="true">
 
-        <!-- Encabezado -->
+        <!-- ENCABEZADO -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,12 +25,12 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/btnRegresarRegistro"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="@drawable/bg_circulo_borde"
                 app:drawableStartCompat="@drawable/ic_atras"
                 app:drawableTint="#633C2D"
-                android:padding="12dp"
+                android:padding="10dp"
                 android:gravity="center"
                 android:clickable="true"
                 android:focusable="true"
@@ -44,171 +47,455 @@
 
         </LinearLayout>
 
-        <!-- Descripción -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="Completa tus datos para crear tu cuenta de cliente."
-            android:textColor="#433126"
-            android:textSize="16sp" />
+        <!-- DESCRIPCIÓN -->
 
-        <!-- Nombre completo -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Nombre completo"
-            android:textSize="14sp"
+            android:text="Completa tus datos para crear tu cuenta de cliente."
+            android:textColor="#433126"
+            android:textSize="14sp" />
+
+        <!-- DATOS PERSONALES -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="DATOS PERSONALES"
+            android:textColor="#633C2D"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+
+        <!-- Nombre(s) -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Nombre(s)"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtNombreRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/fondo_campo_login"
+            app:backgroundTint="@null"
+            app:drawableStartCompat="@drawable/ic_panel"
+            app:drawableTint="#97877B"
+            android:drawablePadding="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:gravity="center_vertical"
+            android:hint="Ej. Juan Carlos"
+            android:inputType="textPersonName|textCapWords"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
+
+        <!-- APELLIDOS -->
+
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/fondo_campo_login"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                app:srcCompat="@drawable/ic_panel"
-                app:tint="#97877B"
-                android:contentDescription="@null" />
+            <!-- Apellido paterno -->
 
-            <EditText
-                android:id="@+id/txtNombreRegistro"
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:background="@null"
-                android:hint="Nombre y apellidos"
-                android:inputType="textPersonName"
-                android:singleLine="true"
-                android:padding="0dp"
-                android:textSize="16sp"
-                android:textColor="#433126"
-                android:textColorHint="#97877B" />
+                android:layout_marginEnd="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Apellido paterno"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtApellidoPaterno"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_panel"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="Pérez"
+                    android:inputType="textPersonName|textCapWords"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
+
+            <!-- Apellido materno -->
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Apellido materno"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtApellidoMaterno"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_panel"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="López"
+                    android:inputType="textPersonName|textCapWords"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
 
         </LinearLayout>
+
+        <!-- DIRECCIÓN -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="DIRECCIÓN"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#633C2D" />
+
+        <!-- Calle -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Calle"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#633C2D" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtCalle"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/fondo_campo_login"
+            app:backgroundTint="@null"
+            app:drawableStartCompat="@drawable/ic_ubicacion"
+            app:drawableTint="#97877B"
+            android:drawablePadding="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:gravity="center_vertical"
+            android:hint="Ej. Av. Universidad"
+            android:inputType="textPostalAddress|textCapWords"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
+
+        <!-- NÚMERO DE CASA Y COLONIA -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="No. de casa"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtNumeroCasa"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_ubicacion"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="123"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Colonia"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtColonia"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_ubicacion"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="Ej. Centro"
+                    android:inputType="textCapWords"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- CIUDAD Y ESTADO -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Ciudad"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtCiudad"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_ubicacion"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="Ej. Monterrey"
+                    android:inputType="textCapWords"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Estado"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#633C2D" />
+
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/txtEstado"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/fondo_campo_login"
+                    app:backgroundTint="@null"
+                    app:drawableStartCompat="@drawable/ic_ubicacion"
+                    app:drawableTint="#97877B"
+                    android:drawablePadding="6dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="8dp"
+                    android:gravity="center_vertical"
+                    android:hint="Ej. Jalisco"
+                    android:inputType="textCapWords"
+                    android:singleLine="true"
+                    android:textSize="14sp"
+                    android:textColor="#433126"
+                    android:textColorHint="#97877B" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- DATOS DE LA CUENTA -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="DATOS DE LA CUENTA"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#633C2D" />
 
         <!-- Nombre de usuario -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:text="Nombre de usuario"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
-        <LinearLayout
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtUsuarioRegistro"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
             android:background="@drawable/fondo_campo_login"
-            android:orientation="horizontal"
+            app:backgroundTint="@null"
+            app:drawableStartCompat="@drawable/ic_arroba"
+            app:drawableTint="#97877B"
+            android:drawablePadding="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                app:srcCompat="@drawable/ic_arroba"
-                app:tint="#97877B"
-                android:contentDescription="@null" />
-
-            <EditText
-                android:id="@+id/txtUsuarioRegistro"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:background="@null"
-                android:hint="Ej. juan.perez"
-                android:inputType="text"
-                android:singleLine="true"
-                android:padding="0dp"
-                android:textSize="16sp"
-                android:textColor="#433126"
-                android:textColorHint="#97877B" />
-
-        </LinearLayout>
+            android:hint="Ej. juan.perez"
+            android:inputType="textNoSuggestions"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
 
         <!-- Celular -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:text="Celular"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
-        <LinearLayout
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtCelularRegistro"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
             android:background="@drawable/fondo_campo_login"
-            android:orientation="horizontal"
+            app:backgroundTint="@null"
+            app:drawableStartCompat="@drawable/ic_celular"
+            app:drawableTint="#97877B"
+            android:drawablePadding="8dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
+            android:hint="10 dígitos (lo dirás en caja)"
+            android:inputType="phone"
+            android:digits="0123456789"
+            android:maxLength="10"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                app:srcCompat="@drawable/ic_celular"
-                app:tint="#97877B"
-                android:contentDescription="@null" />
+        <!-- CONTRASEÑA -->
 
-            <EditText
-                android:id="@+id/txtCelularRegistro"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:layout_marginStart="10dp"
-                android:background="@null"
-                android:hint="10 dígitos (lo dirás en caja)"
-                android:inputType="phone"
-                android:maxLength="10"
-                android:singleLine="true"
-                android:padding="0dp"
-                android:textSize="16sp"
-                android:textColor="#433126"
-                android:textColorHint="#97877B" />
-
-        </LinearLayout>
-
-        <!-- Contraseña -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:text="Crea una contraseña"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
             android:background="@drawable/fondo_campo_login"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="6dp">
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp">
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 app:srcCompat="@drawable/ic_candado"
                 app:tint="#97877B"
                 android:contentDescription="@null" />
@@ -218,13 +505,14 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="8dp"
                 android:background="@null"
-                android:hint="Mínimo 8 caracteres"
+                android:hint="••••••••"
                 android:inputType="textPassword"
                 android:singleLine="true"
+                android:gravity="center_vertical"
                 android:padding="0dp"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textColor="#433126"
                 android:textColorHint="#97877B" />
 
@@ -232,7 +520,7 @@
                 android:id="@+id/btnVerPasswordRegistro"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:padding="12dp"
+                android:padding="13dp"
                 app:srcCompat="@drawable/ic_ojo"
                 app:tint="#97877B"
                 android:clickable="true"
@@ -241,29 +529,30 @@
 
         </LinearLayout>
 
-        <!-- Confirmar contraseña -->
+        <!-- CONFIRMAR CONTRASEÑA -->
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:text="Confirma tu contraseña"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="6dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
             android:background="@drawable/fondo_campo_login"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="6dp">
+            android:paddingStart="12dp"
+            android:paddingEnd="4dp">
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
                 app:srcCompat="@drawable/ic_candado"
                 app:tint="#97877B"
                 android:contentDescription="@null" />
@@ -273,13 +562,14 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="8dp"
                 android:background="@null"
-                android:hint="Repite tu contraseña"
+                android:hint="••••••••"
                 android:inputType="textPassword"
                 android:singleLine="true"
+                android:gravity="center_vertical"
                 android:padding="0dp"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textColor="#433126"
                 android:textColorHint="#97877B" />
 
@@ -287,7 +577,7 @@
                 android:id="@+id/btnVerConfirmarPassword"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:padding="12dp"
+                android:padding="13dp"
                 app:srcCompat="@drawable/ic_ojo"
                 app:tint="#97877B"
                 android:clickable="true"
@@ -296,25 +586,27 @@
 
         </LinearLayout>
 
-        <!-- Espacio flexible -->
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:layout_weight="1" />
+        <!-- BOTÓN CREAR CUENTA -->
 
-        <!-- Botón Crear cuenta -->
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnCrearCuenta"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="8dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="10dp"
             android:text="Crear cuenta"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#E65A00" />
+            android:gravity="center"
+            android:textAlignment="center"
+            android:padding="0dp"
+            android:background="@drawable/fondo_boton_crear_cuenta"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:elevation="0dp"
+            android:stateListAnimator="@null" />
 
     </LinearLayout>
 
