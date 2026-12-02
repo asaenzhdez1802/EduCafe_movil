@@ -61,7 +61,14 @@ class PedidosCajeroActivity : AppCompatActivity(), VistaPedidos {
         }
 
         presentador = clsPedidosPresentador(this)
-        presentador.cargarPedidos()
+    }
+
+    //actualizar los pedidos al regresar a la pantalla
+    override fun onResume() {
+        super.onResume()
+        if(::presentador.isInitialized) {
+            presentador.cargarPedidos()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
