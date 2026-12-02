@@ -231,7 +231,9 @@ class clsRegistroVista : AppCompatActivity(),
 
 
         presentador.registrarCliente(
-            nombre = nombreCompleto,
+            nombre = nombres,
+            apellidoPaterno = apellidoPaterno,
+            apellidoMaterno = apellidoMaterno,
             usuario = usuario,
             celular = celular,
             password = password,

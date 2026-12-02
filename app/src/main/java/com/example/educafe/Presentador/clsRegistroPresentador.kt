@@ -30,6 +30,8 @@ class clsRegistroPresentador(
 
     fun registrarCliente(
         nombre: String,
+        apellidoPaterno: String,
+        apellidoMaterno: String,
         usuario: String,
         celular: String,
         password: String,
@@ -43,6 +45,11 @@ class clsRegistroPresentador(
 
 
         if (registrando) return
+
+        if (apellidoPaterno.isBlank()) {
+            vista.mostrarError("Ingresa tu apellido paterno")
+            return
+        }
 
 
         val nombreLimpio = nombre.trim()
@@ -107,6 +114,8 @@ class clsRegistroPresentador(
 
                 val solicitud = clsRegistroSolicitud(
                     nombre = nombreLimpio,
+                    apellido_paterno = apellidoPaterno.trim(),
+                    apellido_materno = apellidoMaterno.trim(),
                     usuario = usuarioLimpio,
                     celular = celularLimpio,
                     password = password,
