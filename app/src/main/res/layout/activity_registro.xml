@@ -408,6 +408,57 @@
             android:textStyle="bold"
             android:textColor="#633C2D" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Correo electrónico"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#633C2D" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtCorreoRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/fondo_campo_login"
+            app:backgroundTint="@null"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:hint="Ej. manuel@correo.com"
+            android:inputType="textEmailAddress"
+            android:maxLength="120"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Código postal"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#633C2D" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/txtCodigoPostalRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/fondo_campo_login"
+            app:backgroundTint="@null"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:hint="Ej. 43000"
+            android:inputType="number"
+            android:maxLength="5"
+            android:singleLine="true"
+            android:textSize="14sp"
+            android:textColor="#433126"
+            android:textColorHint="#97877B" />
         <!-- Nombre de usuario -->
 
         <TextView

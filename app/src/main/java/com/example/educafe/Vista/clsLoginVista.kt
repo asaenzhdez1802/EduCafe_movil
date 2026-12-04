@@ -131,27 +131,18 @@ class clsLoginVista : AppCompatActivity(),
 
     override fun mostrarError(mensaje: String) {
 
-        Toast.makeText(
-            this,
-            mensaje,
-            Toast.LENGTH_LONG
-        ).show()
+        Toast.makeText(this,mensaje,Toast.LENGTH_LONG).show()
     }
 
-    override fun loginCorrecto(
-        destino: NavegacionSesion.Destino
-    ) {
+    override fun loginCorrecto(destino: NavegacionSesion.Destino) {
 
         val pantalla = when (destino) {
 
-            NavegacionSesion.Destino.MENU ->
-                MenuActivity::class.java
+            NavegacionSesion.Destino.MENU -> MenuActivity::class.java
 
-            NavegacionSesion.Destino.RESUMEN_CAJERO ->
-                ResumenCajeroActivity::class.java
+            NavegacionSesion.Destino.RESUMEN_CAJERO -> ResumenCajeroActivity::class.java
 
-            NavegacionSesion.Destino.VENTAS_ADMIN ->
-                VentasAdminActivity::class.java
+            NavegacionSesion.Destino.VENTAS_ADMIN -> VentasAdminActivity::class.java
 
             else -> {
                 mostrarError("No se pudo determinar el destino")
@@ -161,8 +152,7 @@ class clsLoginVista : AppCompatActivity(),
 
         val ventana = Intent(this, pantalla).apply {
 
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
 
         startActivity(ventana)

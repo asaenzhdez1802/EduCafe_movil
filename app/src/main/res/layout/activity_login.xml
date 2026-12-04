@@ -44,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Nombre de usuario"
+            android:text="Correo electrónico o usuario"
             android:textColor="#633C2D"
             android:textStyle="bold"
             android:textSize="14sp" />
@@ -73,7 +73,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="10dp"
                 android:background="@null"
-                android:hint="juan.perez"
+                android:hint="Correo electrónico o usuario"
                 android:inputType="text"
                 android:singleLine="true"
                 android:gravity="center_vertical"
