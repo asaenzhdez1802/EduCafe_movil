@@ -36,6 +36,8 @@ class clsRegistroVista : AppCompatActivity(),
     private lateinit var btnRegresarRegistro: TextView
     private lateinit var btnVerPasswordRegistro: ImageView
     private lateinit var btnVerConfirmarPassword: ImageView
+    private lateinit var txtCorreoRegistro: EditText
+    private lateinit var txtCodigoPostalRegistro: EditText
 
 
     private lateinit var presentador: clsRegistroPresentador
@@ -58,6 +60,8 @@ class clsRegistroVista : AppCompatActivity(),
 
 
         habilitarCamposDireccion()
+        txtCorreoRegistro = findViewById(R.id.txtCorreoRegistro)
+        txtCodigoPostalRegistro = findViewById(R.id.txtCodigoPostalRegistro)
 
 
         txtUsuarioRegistro = findViewById(R.id.txtUsuarioRegistro)
@@ -229,11 +233,30 @@ class clsRegistroVista : AppCompatActivity(),
             it.isNotBlank()
         }.joinToString(" ")
 
+        val correo = txtCorreoRegistro.text.toString().trim()
+        val codigoPostal = txtCodigoPostalRegistro.text.toString().trim()
+
+        if (correo.length > 120 ||
+            !android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()
+        ) {
+            txtCorreoRegistro.error = "Ingresa un correo electrónico válido"
+            txtCorreoRegistro.requestFocus()
+            return
+        }
+
+        if (!codigoPostal.matches(Regex("[0-9]{5}"))) {
+            txtCodigoPostalRegistro.error = "Ingresa un código postal de 5 dígitos"
+            txtCodigoPostalRegistro.requestFocus()
+            return
+        }
+
 
         presentador.registrarCliente(
             nombre = nombres,
             apellidoPaterno = apellidoPaterno,
             apellidoMaterno = apellidoMaterno,
+            correo = correo,
+            codigoPostal = codigoPostal,
             usuario = usuario,
             celular = celular,
             password = password,
