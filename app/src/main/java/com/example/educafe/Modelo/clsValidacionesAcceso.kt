@@ -9,7 +9,7 @@ class clsValidacionesAcceso {
     ): String {
 
         if (usuario.isBlank()) {
-            return "Ingresa tu usuario"
+            return "Ingresa tu correo electrónico o usuario"
         }
 
         if (password.isBlank()) {

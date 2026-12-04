@@ -32,6 +32,8 @@ class clsRegistroPresentador(
         nombre: String,
         apellidoPaterno: String,
         apellidoMaterno: String,
+        correo: String,
+        codigoPostal: String,
         usuario: String,
         celular: String,
         password: String,
@@ -45,6 +47,21 @@ class clsRegistroPresentador(
 
 
         if (registrando) return
+
+        val correoLimpio = correo.trim()
+        val codigoPostalLimpio = codigoPostal.trim()
+
+        if (correoLimpio.length > 120 ||
+            !android.util.Patterns.EMAIL_ADDRESS.matcher(correoLimpio).matches()
+        ) {
+            vista.mostrarError("Ingresa un correo electrónico válido")
+            return
+        }
+
+        if (!codigoPostalLimpio.matches(Regex("[0-9]{5}"))) {
+            vista.mostrarError("El código postal debe tener 5 dígitos")
+            return
+        }
 
         if (apellidoPaterno.isBlank()) {
             vista.mostrarError("Ingresa tu apellido paterno")
@@ -116,6 +133,8 @@ class clsRegistroPresentador(
                     nombre = nombreLimpio,
                     apellido_paterno = apellidoPaterno.trim(),
                     apellido_materno = apellidoMaterno.trim(),
+                    correo = correoLimpio,
+                    codigo_postal = codigoPostalLimpio,
                     usuario = usuarioLimpio,
                     celular = celularLimpio,
                     password = password,
