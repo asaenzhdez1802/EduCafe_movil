@@ -67,7 +67,6 @@ class MisPedidosActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
-    // Sin pedidos activos, la lista queda vacía
     fun mostrarPedidos(pedidos: List<dataPedidoCliente>) {
         adaptador.actualizarPedidos(pedidos)
     }
@@ -75,6 +74,7 @@ class MisPedidosActivity : AppCompatActivity() {
 
     fun abrirPedido(pedido: dataPedidoCliente) {
         val intent = Intent(this, PedidoEnviadoActivity::class.java)
+        intent.putExtra(PedidoEnviadoActivity.ID_PEDIDO, pedido.idPedido)
         intent.putExtra(PedidoEnviadoActivity.FOLIO, pedido.folio)
         intent.putExtra(PedidoEnviadoActivity.CODIGO, pedido.codigoRecogida)
         intent.putExtra(PedidoEnviadoActivity.TOTAL, pedido.total)

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cafe_crema">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Carrusel de imágenes + botón regresar encima -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="280dp">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/vpGaleria"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/cafe_blanco" />
+
+            <!-- BOTÓN REGRESAR (mismo estilo que Detalle de pedido) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVolverDetalleProducto"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="12dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="10dp"
+                android:text=""
+                android:contentDescription="Regresar al menú"
+                android:backgroundTint="@color/cafe_blanco"
+                app:icon="@drawable/ic_atras"
+                app:iconTint="@color/cafe_marron"
+                app:iconPadding="0dp"
+                app:cornerRadius="24dp"
+                app:strokeColor="#E6DED3"
+                app:strokeWidth="1dp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/txtIndicador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="6dp"
+            android:textColor="@color/cafe_texto_gris" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtDetallePrecio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/cafe_verde"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDetalleNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/cafe_marron"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/cafe_borde_suave" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="DESCRIPCIÓN"
+                android:textColor="@color/cafe_texto_gris"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtDetalleDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/cafe_marron"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

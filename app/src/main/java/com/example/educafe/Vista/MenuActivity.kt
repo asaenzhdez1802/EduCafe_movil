@@ -47,7 +47,7 @@ class MenuActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_menu)
 
-        // 1. Respetar las barras del teléfono y el teclado.
+
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { vista, insets ->
@@ -67,7 +67,6 @@ class MenuActivity : AppCompatActivity() {
             insets
         }
 
-        // 2. Recuperar controles y estado.
         idCategoria = savedInstanceState?.getInt("categoria") ?: 0
 
         filtros = findViewById(R.id.chipsCategorias)
@@ -77,17 +76,18 @@ class MenuActivity : AppCompatActivity() {
 
         presentador = clsMenuPresentador(this)
 
-        // 3. Mostrar productos en dos columnas.
-        adaptador = ProductosAdaptador { producto ->
-            agregarProducto(producto)
-        }
+
+        adaptador = ProductosAdaptador(
+            agregar = { producto -> agregarProducto(producto) },
+            verDetalle = { producto -> abrirDetalleProducto(producto) }
+        )
 
         findViewById<RecyclerView>(R.id.rvProductos).apply {
             layoutManager = GridLayoutManager(this@MenuActivity, 2)
             adapter = adaptador
         }
 
-        // 4. Buscar sobre los productos cargados.
+
         val buscar = findViewById<EditText>(R.id.edtBuscarProductos)
         buscar.setText(
             savedInstanceState?.getString("busqueda").orEmpty()
@@ -99,13 +99,13 @@ class MenuActivity : AppCompatActivity() {
             presentador.buscar(it?.toString().orEmpty())
         }
 
-        // 5. Reintentar la carga cuando falla.
+
         reintentar.setOnClickListener {
             presentador.cargarCategorias()
             presentador.cargarProductos(idCategoria)
         }
 
-        // 6. Reutilizar la navegación compartida.
+
         NavegacionCliente.configurarBarra(
             this,
             NavegacionCliente.MENU
@@ -117,7 +117,6 @@ class MenuActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        // Actualizar disponibilidad al regresar al menú.
         presentador.cargarProductos(idCategoria)
     }
 
@@ -246,6 +245,17 @@ class MenuActivity : AppCompatActivity() {
             this,
             NavegacionCliente.PANTALLA_LOGIN
         )
+    }
+
+    // Abre la pantalla de detalle con la galería (carrusel) del producto.
+    private fun abrirDetalleProducto(producto: dataProductos) {
+        val intent = Intent(this, DetalleProductoActivity::class.java)
+        intent.putExtra(DetalleProductoActivity.PRODUCTO_ID, producto.idProducto)
+        intent.putExtra(DetalleProductoActivity.NOMBRE, producto.nombre)
+        intent.putExtra(DetalleProductoActivity.DESCRIPCION, producto.descripcion)
+        intent.putExtra(DetalleProductoActivity.PRECIO, producto.precioVenta)
+        intent.putExtra(DetalleProductoActivity.IMAGEN, producto.imagen)
+        startActivity(intent)
     }
 
     private fun agregarProducto(producto: dataProductos) {

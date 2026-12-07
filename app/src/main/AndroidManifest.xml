@@ -79,6 +79,11 @@
             android:name=".Vista.MenuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".Vista.DetalleProductoActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

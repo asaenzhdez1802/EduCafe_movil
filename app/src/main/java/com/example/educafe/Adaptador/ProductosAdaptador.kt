@@ -14,7 +14,8 @@ import com.google.android.material.button.MaterialButton
 import java.net.URI
 
 class ProductosAdaptador(
-    private val agregar: (dataProductos) -> Unit
+    private val agregar: (dataProductos) -> Unit,
+    private val verDetalle: (dataProductos) -> Unit
 ) : RecyclerView.Adapter<ProductosAdaptador.ProductoViewHolder>() {
 
     private var productos = emptyList<dataProductos>()
@@ -58,7 +59,10 @@ class ProductosAdaptador(
             agregar(producto)
         }
 
-        // Aceptar una ruta relativa o una URL completa de imagen.
+        holder.itemView.setOnClickListener {
+            verDetalle(producto)
+        }
+
         val url = producto.imagen?.takeIf { it.isNotBlank() }?.let {
             runCatching {
                 URI("https://manuelsh.somos4a.org/educafe_web/educafe_api/")

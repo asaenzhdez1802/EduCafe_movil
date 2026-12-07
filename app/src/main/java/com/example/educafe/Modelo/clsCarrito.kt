@@ -32,7 +32,6 @@ object clsCarrito {
         return null
     }
 
-    // Contrato: cambiar cantidad. Con 0 o menos se elimina.
     fun cambiarCantidad(idProducto: Int, cantidad: Int): String? {
         val articulo = buscar(idProducto) ?: return "Ese producto ya no está en tu pedido"
         if (cantidad <= 0) {
@@ -64,11 +63,12 @@ object clsCarrito {
 
     fun disminuir(idProducto: Int): Boolean {
         val articulo = buscar(idProducto) ?: return false
-        if (articulo.cantidad <= 1) {
-            return false
-        }
         articulo.cantidad--
-        contenidoCambiado()
+        if (articulo.cantidad <= 0) {
+            eliminar(idProducto)
+        } else {
+            contenidoCambiado()
+        }
         return true
     }
 

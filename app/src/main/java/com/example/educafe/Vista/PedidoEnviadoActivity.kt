@@ -1,20 +1,26 @@
 package com.example.educafe.Vista
 
+import android.app.AlertDialog
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.educafe.Modelo.clsFormato
+import com.example.educafe.Modelo.dataProductoDetalle
+import com.example.educafe.Presentador.clsPedidoEnviadoPresentador
 import com.example.educafe.R
 
 
 class PedidoEnviadoActivity : AppCompatActivity() {
 
     companion object {
+        const val ID_PEDIDO = "ID_PEDIDO"
         const val FOLIO = "FOLIO"
         const val CODIGO = "CODIGO"
         const val TOTAL = "TOTAL"
@@ -31,6 +37,10 @@ class PedidoEnviadoActivity : AppCompatActivity() {
     private lateinit var txtEstadoPedido: TextView
     private lateinit var txtTotalPagar: TextView
     private lateinit var btnListo: Button
+    private lateinit var txtProductos: TextView
+    private lateinit var btnCancelarPedido: Button
+    private lateinit var presentador: clsPedidoEnviadoPresentador
+    private var idPedido = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +58,11 @@ class PedidoEnviadoActivity : AppCompatActivity() {
         txtEstadoPedido = findViewById(R.id.txtEstadoPedido)
         txtTotalPagar = findViewById(R.id.txtTotalPagar)
         btnListo = findViewById(R.id.btnListo)
+        txtProductos = findViewById(R.id.txtProductos)
+        btnCancelarPedido = findViewById(R.id.btnCancelarPedido)
+        presentador = clsPedidoEnviadoPresentador(this)
+
+        idPedido = intent.getIntExtra(ID_PEDIDO, 0)
 
         val folio = intent.getStringExtra(FOLIO) ?: ""
         val codigo = intent.getStringExtra(CODIGO) ?: ""
@@ -65,7 +80,17 @@ class PedidoEnviadoActivity : AppCompatActivity() {
 
         btnListo.setOnClickListener { terminar() }
 
-        // Atrás hace lo mismo que Listo: nunca regresa a C3 (el pedido ya se envió)
+        // Botón Cancelar: solo si el pedido sigue activo y sin pagar
+        if (presentador.puedeCancelar(idPedido, estado, estadoPago)) {
+            btnCancelarPedido.visibility = View.VISIBLE
+            btnCancelarPedido.setOnClickListener { confirmarCancelacion() }
+        } else {
+            btnCancelarPedido.visibility = View.GONE
+        }
+
+        presentador.cargarProductos(idPedido)
+
+
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 terminar()
@@ -73,6 +98,54 @@ class PedidoEnviadoActivity : AppCompatActivity() {
         })
 
         NavegacionCliente.configurarBarra(this, NavegacionCliente.PEDIDOS)
+    }
+
+    override fun onDestroy() {
+        presentador.destruir()
+        super.onDestroy()
+    }
+
+    private fun confirmarCancelacion() {
+        AlertDialog.Builder(this)
+            .setTitle("Cancelar pedido")
+            .setMessage("¿Seguro que quieres cancelar este pedido? Los productos se liberarán y no se te cobrará nada.")
+            .setPositiveButton("Sí, cancelar") { _, _ -> presentador.cancelar(idPedido) }
+            .setNegativeButton("No", null)
+            .show()
+    }
+
+    // "2 × Capuchino · $70.00" (una línea por producto)
+    fun mostrarProductos(productos: List<dataProductoDetalle>) {
+        if (productos.isEmpty()) {
+            mostrarProductosNoDisponibles()
+            return
+        }
+        txtProductos.text = productos.joinToString("\n") {
+            "${it.cantidad} × ${it.nombre} · ${clsFormato.dinero(it.subtotal, false)}"
+        }
+    }
+
+    fun mostrarProductosNoDisponibles() {
+        txtProductos.text = "No se pudieron cargar los productos"
+    }
+
+    fun mostrarCancelando(cancelando: Boolean) {
+        btnCancelarPedido.isEnabled = !cancelando
+        btnListo.isEnabled = !cancelando
+        btnCancelarPedido.text = if (cancelando) "Cancelando…" else "Cancelar pedido"
+    }
+
+    fun pedidoCancelado() {
+        Toast.makeText(this, "Pedido cancelado", Toast.LENGTH_LONG).show()
+        terminar()
+    }
+
+    fun sesionVencida() {
+        NavegacionCliente.sesionVencida(this)
+    }
+
+    fun mostrarMensaje(mensaje: String) {
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
 
     private fun terminar() {

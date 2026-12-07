@@ -48,6 +48,14 @@ class clsPedidosModelo {
     }
     
 
+    suspend fun obtenerDetalle(idPedido: Int): RespuestaApi<dataDetallePedido> {
+        return RetrofitClient.apiService.obtenerDetallePedido(idPedido)
+    }
+
+    suspend fun cancelarPedido(idPedido: Int): RespuestaApi<dataPedidoCancelado> {
+        return RetrofitClient.apiService.cancelarPedido(dataCancelarPedido(idPedido))
+    }
+
     suspend fun obtenerPedidos(estado: String? = null): RespuestaApi<List<dataPedidos>> {
         return RetrofitClient.apiService.obtenerPedidos(estado)
     }
