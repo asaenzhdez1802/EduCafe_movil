@@ -26,7 +26,6 @@ class clsTuPedidoPresentador(private val vista: TuPedidoActivity) {
     }
 
     fun disminuir(articulo: dataArticuloCarrito) {
-        // Como en el prototipo: en 1 no hace nada
         if (clsCarrito.disminuir(articulo.idProducto)) {
             cargar()
         }
@@ -37,7 +36,6 @@ class clsTuPedidoPresentador(private val vista: TuPedidoActivity) {
             vista.mostrarMensaje("Agrega al menos un producto para continuar")
             return
         }
-        // Contrato: sin sesión, Login con el aviso "Inicia sesión para pagar"
         if (!SesionUsuario.haySesion()) {
             vista.irALoginParaPagar()
             return
@@ -45,12 +43,11 @@ class clsTuPedidoPresentador(private val vista: TuPedidoActivity) {
         vista.irAConfirmar()
     }
 
-    // Regresa a P2 sin vaciar el carrito
+
     fun seguirComprando() {
         vista.cerrar()
     }
 
-    // Vacía el carrito y regresa a P2
     fun cancelarCarrito() {
         clsCarrito.vaciar()
         vista.cerrar()

@@ -21,7 +21,10 @@ import com.example.educafe.Modelo.clsPerfilModelo
 import com.example.educafe.Modelo.clsRecompensasModelo
 import com.example.educafe.Modelo.dataResumenCajero
 import com.example.educafe.Modelo.clsInformacionModelo
+import com.example.educafe.Modelo.dataCancelarPedido
+import com.example.educafe.Modelo.dataImagenesProducto
 import com.example.educafe.Modelo.dataMisVentasCajero
+import com.example.educafe.Modelo.dataPedidoCancelado
 import com.example.educafe.Modelo.dataStockAdmin
 import kotlinx.serialization.json.JsonObject
 import retrofit2.http.Body
@@ -133,4 +136,13 @@ interface ApiService {
     suspend fun obtenerMisVentas(
         @Query("fecha") fecha: String? = null
     ): RespuestaApi<dataMisVentasCajero>
+    // C4 · Cancelar un pedido que aún no se paga
+    @POST("cancelar_pedido.php")
+    suspend fun cancelarPedido(
+        @Body solicitud: dataCancelarPedido
+    ): RespuestaApi<dataPedidoCancelado>
+    @GET("detalle_producto.php")
+    suspend fun obtenerImagenesProducto(
+        @Query("id_producto") idProducto: Int
+    ): RespuestaApi<List<dataImagenesProducto>>
 }

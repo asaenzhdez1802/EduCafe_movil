@@ -76,6 +76,7 @@ class ConfirmarPedidoActivity : AppCompatActivity() {
 
     fun pedidoRegistrado(pedido: dataPedidoRegistrado) {
         val intent = Intent(this, PedidoEnviadoActivity::class.java)
+        intent.putExtra(PedidoEnviadoActivity.ID_PEDIDO, pedido.idPedido)
         intent.putExtra(PedidoEnviadoActivity.FOLIO, pedido.folio)
         intent.putExtra(PedidoEnviadoActivity.CODIGO, pedido.codigoRecogida)
         intent.putExtra(PedidoEnviadoActivity.TOTAL, pedido.total)

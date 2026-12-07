@@ -204,12 +204,55 @@
                     tools:text="Total a pagar en cafetería: $115.00 MXN" />
             </LinearLayout>
 
+            <!-- Productos del pedido -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_etiqueta_verde"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tus productos"
+                    android:textColor="@color/cafe_marron"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtProductos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Cargando productos…"
+                    android:textColor="@color/cafe_texto_gris"
+                    android:textSize="15sp"
+                    tools:text="2 × Capuchino · $70.00\n1 × Galleta de avena · $18.00" />
+            </LinearLayout>
+
             <Button
                 android:id="@+id/btnListo"
                 style="@style/EduCafe.BotonPrimario"
                 android:layout_width="match_parent"
                 android:layout_marginTop="16dp"
                 android:text="Listo" />
+
+            <!-- Cancelar: solo visible si el pedido sigue activo y sin pagar -->
+            <Button
+                android:id="@+id/btnCancelarPedido"
+                style="@style/EduCafe.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:text="Cancelar pedido"
+                android:textColor="@color/insignia_cancelado_texto"
+                android:visibility="gone"
+                app:strokeColor="@color/insignia_cancelado_texto" />
 
         </LinearLayout>
     </ScrollView>
